@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>XV Años · Camila & Mariana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Nunito:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+   <!-- Enlaces de Google Fonts (Ejemplo con Great Vibes y Alex Brush) -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet"/>
+
+</head>
+<body>
+
+<audio id="musica-invitacion" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ══ SOBRE OVERLAY ══ -->
+<div id="sobre-wrapper">
+    <div class="sobre-container" onclick="abrirSobre()">
+        <div class="sobre-contenido">
+          <div class="instruccion-click">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                    <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+                </svg>
+                Toca para abrir
+            </div>
+            <br>
+            <img src="sobre cerrado.png" id="img-sobre" alt="Sobre de invitación">
+            <div class="instruccion-click">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                    
+                </svg>
+                Invitacion dirigida para:
+            </div>
+            
+            <div id="nombre-invitado-sobre">Cargando invitación...</div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- PÉTALOS ANIMADOS -->
+<div id="petals-container" aria-hidden="true"></div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="inicio">
+  <div class="sparkles" id="sparkles"></div>
+  <div class="rosa-corner rosa-tl" id="rosa-hero-tl"></div>
+  <div class="rosa-corner rosa-tr" id="rosa-hero-tr"></div>
+  <div class="rosa-corner rosa-bl" id="rosa-hero-bl"></div>
+  <div class="rosa-corner rosa-br" id="rosa-hero-br"></div>
+
+  <p class="hero-presents" style="margin-top:.5rem;">Mis padres y nosotras <br>
+    <span style="font-size:.9rem;color:var(--dorado);font-family:'Cinzel',serif;letter-spacing:.2em;">Tenemos el honor de invitarte a celebrar </span>
+    <div class="gold-line"></div>
+  <p class="hero-sub">Nuestros XV Años</p>
+  </p>
+  <img src="corona.png" alt="Corona" style="width:220px;height:auto;margin-bottom:3rem ;display:block;"/>
+<img src="nombre.png" class="hero-name-img" alt="Alondra Jaqueline">
+  <div class="gold-line-long" style="margin-top:1rem;"></div>
+  <p class="hero-xv"></p>
+  
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <svg viewBox="0 0 18 18" fill="none" stroke="var(--dorado)" stroke-width="1.5">
+      <path d="M9 3v12M4 11l5 5 5-5"/>
+    </svg>
+  </div>
+</section>
+
+<hr class="divisor-dorado">
+
+
+
+<!-- ══════════ FRASE ══════════ -->
+<section class="frase-section" id="frase">
+  <div class="rosa-corner rosa-bl" style="opacity:.1;width:120px;height:120px;"></div>
+  <div class="rosa-corner rosa-br" style="opacity:.1;width:120px;height:120px;"></div>
+  <div class="frase-inner">
+    <p class="section-label">Un momento especial</p>
+    <div class="gold-line" style="margin:.4rem auto 1.2rem;"></div>
+    <span class="frase-comilla">"</span>
+    <p class="frase-texto">
+      Con la bendición de Dios y el amor que nuestra familia nos ha dado, nos sentimos felices de llegar a este momento de nuestras vidas, el día que dejaremos atrás nuestra infancia y comenzaremos un nuevo viaje, porque son parte de nuestra vida, porque simplemente los queremos y es nuestro deseo que compartan con nosotros la alegría de nuestros 15 años.
+
+    </p>
+    <div class="gold-line" style="margin:1.2rem auto .6rem;"></div>
+    <p class="frase-dedicatoria">Camila Rueda Graciano <br>&<br> Mariana Rueda Graciano</p>
+  </div>
+</section>
+
+<hr class="divisor-dorado">
+
+<!-- ══════════ CUENTA REGRESIVA ══════════ -->
+<div class="countdown-section" id="countdown-section">
+
+  <p class="hero-date">Sabado · 04 de Julio del 2026</p>
+  <br>
+  <div class="ornament"><div class="ornament-diamond"></div></div>
+  <img src="corona.png" alt="Corona" style="width:120px;height:auto;margin:1.5rem auto .5rem;display:block;"/>
+  <p class="countdown-label">Faltan</p>
+  <div class="countdown-grid" id="countdown-grid">
+    <div class="countdown-box"><span class="countdown-num" id="cd-dias">--</span><span class="countdown-unit">Días</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="cd-horas">--</span><span class="countdown-unit">Horas</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="cd-min">--</span><span class="countdown-unit">Minutos</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="cd-seg">--</span><span class="countdown-unit">Segundos</span></div>
+  </div>
+  <br>
+  <h2 class="countdown-title">...para la fiesta</h2>
+  <p class="event-today" id="event-today">✨ ¡Hoy es el gran día de Camila <br>&<br> Mariana! ✨</p>
+</div>
+
+<hr class="divisor-dorado">
+
+
+
+<section class="padres-section" id="padres">
+    <!-- Contenedor especial para crear un fondo y marco destacado -->
+    <div class="padres-card">
+        <p class="section-label-padres">Nuestros Padres</p>
+        <div class="ornament-padres"><div class="ornament-diamond-padres"></div></div>
+        
+        <p class="padres-introduccion">Con el amor de nuestros padres en esta hermosa etapa:</p>
+        
+        <div class="padres-nombres">
+            <h3 class="padres-nombre">Ma. del Consuelo Graciano Soto</h3>
+            <span class="padres-and">&</span>
+            <h3 class="padres-nombre">Luis Guillermo Rueda Flores</h3>
+        </div>
+        
+        <!-- Línea sutil divisoria antes de la frase -->
+        <hr class="padres-divider">
+        
+        <p class="padres-frase">
+            "Mis niñas hermosas, hoy celebramos la magia de tenerlas por partida doble. Hace quince años llegaron a nuestras vidas para multiplicar las alegrías, los abrazos y el amor. Verlas crecer juntas, siendo cada una su propia luz, es nuestra mayor bendición. Que Dios guíe sus pasos en esta nueva etapa, que sus sueños vuelen alto y que el hermoso vínculo que las une como hermanas se fortalezca cada día más. Estamos increíblemente orgullosos de las mujeres en las que se están convirtiendo. ¡Muchas felicidades por sus quince años, las amamos con el alma!"
+        </p>
+    </div>
+</section>
+
+
+
+
+
+<hr class="divisor-dorado">
+
+
+<section class="padrinos-section" id="padrinos">
+    <p class="section-label">Mis Padrinos</p>
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+    
+    <div class="padrinos-container">
+        <p class="padrinos-texto">Con el acomañamiento de nuestros padrinos:</p>
+        <div class="padrinos-nombres">
+            <h3 class="padrino-nombre">Marcela Graciano Soto</h3>
+            <span class="padrinos-and">&</span>
+            <h3 class="padrino-nombre">Omar Montelongo Dominguez</h3>
+        </div>
+       
+    </div>
+    <br>
+    <br>
+     <p class="frase-texto" style="font-size:1.2rem;">
+     "¡Felices quince años, nuestras queridas ahijadas! Es un honor inmenso acompañarlas en este día tan mágico y ver cómo ese par de niñas que vimos crecer se convierten hoy en dos jovencitas extraordinarias. Ser sus padrinos es un regalo de la vida que asumimos con el compromiso de estar siempre para ustedes, guiando sus pasos, celebrando sus logros y siendo un refugio en cada momento. Que esta nueva etapa esté llena de risas compartidas, sueños cumplidos y bendiciones multiplicadas. Nunca olviden que, aunque crezcan y sigan caminos brillantes, aquí siempre tendrán a sus padrinos para apoyarlas con el alma. ¡Las queremos muchísimo!"
+    </p>
+</section>
+
+<hr class="divisor-dorado">
+
+<!-- ══════════ EL EVENTO ══════════ -->
+<section class="evento-section" id="evento">
+  <p class="section-label">El gran día</p>
+  <h2 class="section-title">Programa del Evento</h2>
+  <div class="ornament"><div class="ornament-diamond"></div></div>
+  <div class="evento-cards">
+    <div class="evento-card">
+      <div class="evento-icon">⛪</div>
+      <p class="evento-tipo">Misa de Quinceaños</p>
+      <div class="gold-line" style="margin:.5rem auto;"></div>
+      <p class="evento-hora">7:00 <span style="font-size:1.2rem;">pm</span></p>
+      <p class="evento-lugar">Templo de la Resurrección</p>
+      <p class="evento-dir">Calle Lima, Fracc. Guadalupe, 34220 Durango, Dgo.</p>
+      <a class="btn-maps" href="https://maps.app.goo.gl/mHNfn6h5tjiaqDtk8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Cómo llegar
+      </a>
+    </div>
+    <div class="evento-card">
+      <div class="evento-icon">🥂</div>
+      <p class="evento-tipo">Recepción y Fiesta</p>
+      <div class="gold-line" style="margin:.5rem auto;"></div>
+      <p class="evento-hora">9:00 <span style="font-size:1.2rem;">pm</span></p>
+      <p class="evento-lugar">Salón Dr. Mateo de Regil Rodriguez</p>
+      <p class="evento-dir">Prof. Gabino Ruteaga, Colonia 15 de Mayo, 34106 Durango, Dgo.</p>
+      <a class="btn-maps" href="https://maps.app.goo.gl/WSfCY2XKpox2Q4Sw5" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Cómo llegar
+      </a>
+    </div>
+  </div>
+</section>
+
+<hr class="divisor-dorado">
+
+<!-- ══════════ DRESS CODE ══════════ -->
+<section class="dresscode-section" id="dresscode">
+  <p class="section-label">Vestimenta</p>
+  <h2 class="section-title">Codigo de Vestimenta</h2>
+  <div class="ornament"><div class="ornament-diamond"></div></div>
+  <img src="corona.png" alt="Corona" style="width:120px;height:auto;margin:1.5rem auto .5rem;display:block;"/>
+  <p style="font-size:.95rem;color:var(--gris);max-width:420px;margin:0 auto;text-align:center;line-height:1.7;">
+    Acudir al evento en un estilo Formal elegante. Preferentemente NO usar colores similares a los vestidos de las quinceañeras, que serán:
+  </p>
+  <div class="palette">
+    <div class="swatch-wrap"><div class="swatch" style="background:#f4b8cc;border:1px solid rgba(0,0,0,.06);"></div><p class="swatch-label">Rosa Pastel</p></div>
+    <div class="swatch-wrap"><div class="swatch" style="background:#c9a84c;"></div><p class="swatch-label">Dorado</p></div>
+   
+    
+    <div class="swatch-wrap"><div class="swatch" style="background:#999B9B;"></div><p class="swatch-label">Plata</p></div>
+    <div class="swatch-wrap"><div class="swatch" style="background:#F7E7CE;"></div><p class="swatch-label">Champagne</p></div>
+  </div>
+  <p class="dresscode-note">✦ Colores de la paleta del evento para guía referencial</p>
+</section>
+
+<hr class="divisor-dorado">
+
+<section class="regalos-section" id="regalos">
+    <p class="section-label">Mesa de Regalos</p>
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+
+    <div class="regalos-container">
+        
+        <div class="regalos-tiendas">
+            <p class="regalos-texto-tiendas">Si deseas hacernos un presente, te compartimos que habra una lluvia de sobres dentro del evento:</p>
+            <div class="tiendas-grid">
+                
+               
+            </div>
+        </div>
+        <div class="lluvia-sobres">
+            <img src="sobre.png" class="sobre-regalo-img" alt="Lluvia de Sobres">
+            
+            <p class="sobres-leyenda">
+                "Tu presencia es lo más importante. Si deseas otorgar un detalle a la quinceañera, 
+                se estarán repartiendo sobres y se dispondrá de una urna para los mismos el día del evento."
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<hr class="divisor-dorado">
+
+<!-- ══════════ TICKET / PASE ══════════ -->
+<section class="pase-section" id="pase">
+    <p class="section-label">Tu Pase de Entrada</p>
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+
+    <div class="ticket-card">
+
+        <!-- LADO IZQUIERDO — franja vertical dorada -->
+        <div class="ticket-lateral">
+            <span class="ticket-lateral-text">PASE DE ENTRADA</span>
+        </div>
+
+        <!-- CUERPO PRINCIPAL -->
+        <div class="ticket-body">
+
+            <!-- Cabecera -->
+            <div class="ticket-header">
+                <p class="ticket-supra">✦ XV Años ✦</p>
+                <h2 class="ticket-name-event">Camila Rueda Graciano <br>&<br> Mariana Rueda Graciano</h2>
+                <p class="ticket-fecha-lugar">04 · 07 · 2026 &nbsp; - &nbsp;Salón Dr. Mateo de Regil Rodriguez</p>
+            </div>
+
+            <!-- Línea punteada de corte -->
+            <div class="ticket-cut">
+                <div class="ticket-notch ticket-notch-l"></div>
+                <div class="ticket-dashes"></div>
+                <div class="ticket-notch ticket-notch-r"></div>
+            </div>
+
+            <!-- Datos del invitado -->
+            <div class="ticket-datos">
+                <div class="ticket-dato-group">
+                    <p class="ticket-dato-label">Invitado(a)</p>
+                    <p id="ticket-invitado" class="ticket-dato-valor nombre-largo">—</p>
+                </div>
+
+                <div class="ticket-fila-baja">
+                    <div class="ticket-dato-group">
+                        <p class="ticket-dato-label" >Personas</p>
+                        <p id="ticket-personas" class="ticket-dato-valor ticket-dato-grande" >—</p>
+                    </div>
+                    <div class="ticket-dato-group">
+        <p class="ticket-dato-label">Mesa</p>
+        <p id="ticket-mesa" class="ticket-dato-valor ticket-dato-grande">—</p>
+    </div>
+                    <div class="ticket-dato-group ticket-folio-group">
+                        <p class="ticket-dato-label">Folio</p>
+                        <p id="ticket-folio" class="ticket-dato-valor ticket-folio-num">#0000</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie -->
+            <p class="ticket-pie">Favor de presentar este pase al ingresar al evento</p>
+
+        </div>
+    </div>
+</section>
+
+<hr class="divisor-dorado">
+
+
+
+<!-- ══════════ GALERÍA DE FOTOS ══════════ -->
+<section class="galeria-section" id="galeria">
+  <p class="section-label">Un vistazo a su historia</p>
+  <h2 class="section-title">Camila & Mariana</h2>
+  <div class="ornament"><div class="ornament-diamond"></div></div>
+  <p class="galeria-subtitulo">Momentos que atesoramos juntas</p>
+
+  <!-- CARRUSEL -->
+  <div class="carrusel-wrapper">
+    <div class="carrusel-track" id="carrusel-track">
+
+      <!-- FOTO 1 — reemplaza src con tu imagen -->
+      <div class="carrusel-item" onclick="abrirFoto(0)">
+        <img src="foto 1.jpeg" alt="Camila y Mariana - Foto 1" class="carrusel-img">
+        <div class="carrusel-overlay"><span>✦ Ver foto ✦</span></div>
+      </div>
+
+      <!-- FOTO 2 — reemplaza src con tu imagen -->
+      <div class="carrusel-item" onclick="abrirFoto(1)">
+        <img src="foto 2.jpeg" alt="Camila y Mariana - Foto 2" class="carrusel-img">
+        <div class="carrusel-overlay"><span>✦ Ver foto ✦</span></div>
+      </div>
+
+      <!-- FOTO 3 — reemplaza src con tu imagen -->
+      <div class="carrusel-item" onclick="abrirFoto(2)">
+        <img src="foto 3.jpeg" alt="Camila y Mariana - Foto 3" class="carrusel-img">
+        <div class="carrusel-overlay"><span>✦ Ver foto ✦</span></div>
+      </div>
+
+      <!-- FOTO 4 — reemplaza src con tu imagen -->
+      <div class="carrusel-item" onclick="abrirFoto(3)">
+        <img src="foto 4.jpeg" alt="Camila y Mariana - Foto 4" class="carrusel-img">
+        <div class="carrusel-overlay"><span>✦ Ver foto ✦</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DOTS INDICADORES -->
+  <div class="carrusel-dots" id="carrusel-dots"></div>
+</section>
+
+<!-- LIGHTBOX (modal de foto ampliada) -->
+<div class="lightbox-overlay" id="lightbox-overlay" onclick="cerrarLightbox(event)">
+  <button class="lightbox-close" onclick="cerrarLightbox(event)" aria-label="Cerrar">✕</button>
+  <button class="lightbox-prev" onclick="lightboxNavegar(-1, event)" aria-label="Anterior">&#8249;</button>
+  <div class="lightbox-contenido">
+    <img src="" alt="" id="lightbox-img" class="lightbox-img">
+  </div>
+  <button class="lightbox-next" onclick="lightboxNavegar(1, event)" aria-label="Siguiente">&#8250;</button>
+</div>
+
+<!-- ══════════ RSVP — FORMULARIO PROPIO ══════════ -->
+<section id="rsvp" class="rsvp-section">
+    <div id="rsvp-container">
+        <h2 class="section-title">Confirma tu Asistencia</h2>
+        
+       <div id="rsvp-form-content">
+    <div class="rsvp-botones">
+            <button id="btn-si" class="rsvp-btn rsvp-btn-si" onclick="seleccionarRespuesta('Sí asistiré')">
+                <span class="rsvp-btn-icon">🎉</span>
+                <span class="rsvp-btn-texto">¡Sí asistiré!</span>
+            </button>
+            <button id="btn-no" class="rsvp-btn rsvp-btn-no" onclick="seleccionarRespuesta('No podré asistir')">
+                <span class="rsvp-btn-icon">💌</span>
+                <span class="rsvp-btn-texto">No podré asistir</span>
+            </button>
+        </div>
+
+    <button class="btn-confirmar-rsvp" onclick="enviarRSVP()">
+        Confirmar Asistencia
+    </button>
+    <p class="rsvp-nota">Tu respuesta nos ayuda a una mejor organización.<br>Recuerda solo mandar el formulario una sola vez.</p>
+</div>
+
+        <div id="rsvp-success" style="display:none;" class="rsvp-success-container">
+    <div class="success-card">
+        <div class="success-icon-wrapper">
+            <span id="success-emoji" class="success-icon">🌸</span>
+            <div class="success-pulse"></div>
+        </div>
+        
+        <h3 id="success-title" class="success-title">¡Confirmación Recibida!</h3>
+        
+        <p id="success-text" class="success-text">
+            Muchas gracias, hemos registrado tu respuesta correctamente.
+        </p>
+        
+        <div class="success-divider"></div>
+        
+        <p id="success-footer" class="success-footer"></p>
+    </div>
+</div>
+
+        <form id="form-google-oculto" 
+      method="POST" 
+      target="iframe-envio" 
+      action="https://docs.google.com/forms/d/e/1FAIpQLSdWgV6O2gHSA-SoohgaOdvKmIjgb7-2DInsP0F-0d7cyp3ULQ/formResponse" 
+      style="display:none;">
+    <input type="hidden" name="entry.719953334" id="f-nombre">
+    <input type="hidden" name="entry.626219171" id="f-invitados">
+    <input type="hidden" name="entry.707760401" id="f-mesa">
+    <input type="hidden" name="entry.960987036" id="f-folio">
+    <input type="hidden" name="entry.1797990562" id="f-asistencia">
+</form>
+
+<iframe name="iframe-envio" id="iframe-envio" style="display:none;"></iframe>
+    </div>
+</section>
+
+    <!-- MENSAJE DE ÉXITO -->
+    <div id="rsvp-success" style="display:none;" class="rsvp-success">
+        <p class="rsvp-success-icon">🌸</p>
+        <h3 class="rsvp-success-titulo">¡Gracias!</h3>
+        <p class="rsvp-success-texto">Tu respuesta ha sido registrada.<br>¡Te esperamos el 31 de mARZO DEL 2027!</p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divisor-dorado">
+
+<button id="btn-musica" onclick="toggleMusica()">
+    <span id="musica-icon">🔊</span>
+</button>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <img class="footer-firma" src="Firma 3.png" alt="By Angel Trejo · AT Design Studio"/>
+  <p class="footer-copy">
+    © 2026 AT Design Studio · <a href="https://www.facebook.com/AngelTrejo88" class="footer-link" style="font-size:.7rem;color:#ffff">By: Angel Trejo</a>  · Todos los derechos reservados<br>
+    Durango, Dgo. · México 🇲🇽
+  </p>
+</footer>
+
+
+<!-- ══ BOTÓN VOLVER AL INICIO ══ -->
+<button id="btn-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver al inicio">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
